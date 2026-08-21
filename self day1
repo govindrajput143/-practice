@@ -1,0 +1,35 @@
+create database startersql;
+
+CREATE DATABASE college;
+show databases;
+use college;
+
+create table students(
+id int ,
+name varchar(30),
+age int ,
+city varchar(30)
+);
+
+show tables;
+
+desc students;
+
+
+describe students;
+
+
+create database regexschool; 
+
+use regexschool;
+
+create table sudents(
+id int,
+name varchar(50),
+age int,
+marks int
+
+);
+
+show databases;
+show tables;
