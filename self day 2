@@ -1,0 +1,191 @@
+create database startersql;
+
+CREATE DATABASE college;
+show databases;
+use college;
+
+create table students(
+id int ,
+name varchar(30),
+age int ,
+city varchar(30)
+);
+ alter table students
+ add marks int;
+
+show tables;
+
+desc students;
+
+
+describe students;
+
+
+create database regexschool; 
+
+use regexschool;
+
+create table sudents(
+id int,
+name varchar(50),
+age int,
+marks int
+
+);
+
+show databases;
+show tables;
+
+use college;
+insert into students
+value(101,"rahul", 20,"dehli");
+
+INSERT INTO students
+VALUES
+(2, 'Aman', 21, 'Jaipur'),
+(3, 'Ravi', 19, 'Mumbai'),
+(4, 'Priya', 22, 'Delhi');
+
+insert into students values(
+4,'rohit',25, 'jaipur', 90);
+ -- 1. Ravi (ID 3) के लिए मार्क्स
+UPDATE students
+ SET marks = 85 
+ WHERE id = 2;
+-- 2. Priya (ID 4) के लिए मार्क्स
+UPDATE students SET marks = 78 WHERE id = 3;
+
+-- 3. ID 10 वाले सभी 'rohit' के लिए मार्क्स
+UPDATE students SET marks = 92 WHERE  and name= "priya";
+
+select * from students;
+
+
+create table result (
+ roll_number int ,
+ name varchar(30),
+ subject varchar(30),
+ mark int);
+ 
+ 
+ alter table result 
+ add status varchar(30);
+ 
+ show tables;
+ 
+ select * from result;
+INSERT INTO result 
+VALUES 
+(1, 'Rahul Sharma', 'Mathematics', 85, 'Pass'),
+(2, 'Priya Patel', 'Science', 92, 'Pass'),
+(3, 'Amit Verma', 'English', 45, 'Fail'),
+(4, 'Sneha Reddy', 'History', 78, 'Pass'),
+(5, 'Vikram Singh', 'Mathematics', 38, 'Fail'),
+(6, 'Ananya Das', 'Science', 95, 'Pass'),
+(7, 'Rohan Joshi', 'English', 62, 'Pass'),
+(8, 'Kriti Malhotra', 'Geography', 89, 'Pass'),
+(9, 'Deepak Kumar', 'Computer', 55, 'Pass'),
+(10, 'Megha Gupta', 'History', 73, 'Pass');
+
+ select * from result;
+ 
+ 
+ insert into students
+ values (
+ 10,' rohit',  25, 90) ;
+ 
+ select * from students;
+ 
+  select name from students;
+ 
+ select name, mark from result;
+ 
+ select  id , name , age  from students;
+ 
+ select mark, name , roll_number from result;
+ 
+ create database school;
+ use school;
+ create table students(
+ id int,
+ name varchar(30),
+ age int ,
+ marks int );
+ insert students values (
+ 1, 'aman' ,21 	, 85),
+ (2 , 'ravi', 19 ,78),
+ (3,'priya',22,90),
+ (4, 'rohit', 25 ,90);
+ select * from students;
+ show databases;
+ show tables;
+ 
+ select * from results;
+ select * from students
+ ;
+ 
+ select * from students
+ where name ="rohit";
+ 
+ select * from students
+ where id=2;
+ 
+ 
+ select * from students
+ where name ='aman';
+ 
+ select name , marks from students
+ where age =22;
+ 
+ 
+ select * from students
+ where marks=90;
+ 
+ select columan_name
+ from table_name
+ where condition;
+ 
+ 
+ 
+ 
+ select * from students
+ where id=10;
+ 
+ select * from students 
+ where name= 'aman';
+ 
+ select name , marks from students
+ where age =20;
+ 
+ 
+ select * from students
+ where marks =90;
+ 
+ select name from students
+ where id = 1;
+ 
+ 
+ -- 1 greater than
+select * from students
+where marks>80;
+
+ select * from students;
+select name , age from students
+where age<21;
+
+select * from students
+where marks >=90;
+ 
+ select * from students
+where age<=20;
+
+
+select name , marks from students
+where marks !=90 ;
+
+DELETE FROM students
+WHERE id = 4
+LIMIT 1;
+SELECT * FROM students;
+
+
