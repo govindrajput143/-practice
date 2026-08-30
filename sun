@@ -1,0 +1,107 @@
+SHOW DATABASES;
+use school;
+show tables;
+select * from students;
+
+select * from students 
+order by name;
+
+select * from students 
+where marks >=80
+order by marks desc;
+
+select * from students
+order by age , marks desc;
+
+select * from students 
+order by marks;
+
+select * from students 
+order by marks desc ;
+
+select name , age  from students
+order by age desc;
+
+select * from students
+where marks >= 80 
+order by marks desc;
+
+select * from students 
+order by age , marks desc;
+
+select * from students
+order by name
+limit 3
+;
+
+select * from students
+order by marks desc
+
+limit 1;
+
+select * from students
+limit 3 offset 2;
+
+select * from students
+limit 2,3;
+
+select * from students 
+order by marks desc 
+limit 3 offset 2;
+
+select * from students
+order by marks
+limit 3;
+
+select * from students
+order by marks desc
+limit 1 offset 1;
+ 
+ select * from students
+ order by marks desc
+ limit 2,3;
+ 
+ select * from students
+ order by age desc
+ limit 4,1;
+ 
+ select * from students
+ order by age desc
+ limit 1,2;
+ 
+ 
+ select * from students
+where marks >=80
+ order by age desc
+ limit 3;
+ 
+ select * from students
+ order by marks desc
+ limit 3,1;
+ 
+ 
+ select * from students
+ order by age desc
+ limit 4,1;
+ 
+ 
+ select * from students
+ 
+ limit 10,5;
+ 
+ 
+ 
+ select * from students
+ order by marks desc
+ limit 3,3;
+ 
+ 
+ select * from students
+ where age >=20
+ order by marks desc
+ limit 2;
+ 
+ select name , marks from students
+ order by marks 
+ limit 3;
+ 
