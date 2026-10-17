@@ -1,0 +1,77 @@
+create database pay;
+use pay;
+CREATE  TABLE   member (
+ member_id INTEGER PRIMARY KEY,
+ name TEXT,
+ gender TEXT,
+ age INTEGER,
+ plan_type TEXT,
+ join_date DATE
+);
+INSERT INTO member VALUES
+(1, 'Aarav', 'M', 24, 'Pro', '2026-07-01'),
+(2, 'Priya', 'F', 28, 'Basic', '2026-07-05'),
+(3, 'Rohan', 'M', 22, 'Elite', '2026-07-10'),
+(4, 'Neha', 'F', 30, 'Pro', '2026-07-12'),
+(5, 'Kabir', 'M', 26, 'Basic', '2026-07-15'),
+(6, 'Meera', 'F', 25, 'Pro', '2026-07-18'),
+(7, 'Dev', 'M', 35, 'Elite', '2026-07-20'),
+(8, 'Ananya', 'F', 23, 'Basic', '2026-07-22'),
+(9, 'Vihaan', 'M', 29, 'Pro', '2026-07-25'),
+(10, 'Ishaan', 'M', 31, 'Elite', '2026-07-30');
+
+
+CREATE TABLE payments (
+ payment_id INTEGER PRIMARY KEY,
+ member_id INTEGER,
+ amount DECIMAL(10,2),
+ payment_date DATE,
+ status TEXT
+);
+
+
+INSERT INTO payments  VALUES
+(1, 1, 50.00, '2026-08-01', 'Completed'),
+(2, 2, 30.00, '2026-08-05', 'Completed'),
+(3, 3, 80.00, '2026-08-10', 'Failed'),
+(4, 4, 50.00, '2026-08-12', 'Completed'),
+(5, 5, 30.00, '2026-08-15', 'Completed'),
+(6, 1, 50.00, '2026-09-01', 'Completed'),
+(7, 3, 80.00, '2026-09-10', 'Completed'),
+(8, 7, 80.00, '2026-08-20', 'Failed'),
+(9, 6, 50.00, '2026-08-18', 'Completed'),
+(10, 8, 30.00, '2026-08-22', 'Completed');
+
+select * from member where age>25 ;
+select name, plan_type from member where gender="f";
+select * from payments where status= 'failed';
+
+select name, join_date from member where join_date >'2026-07-15';
+
+select  name,age,plan_type from member where  plan_type='pro';
+
+select payment_id , member_id , amount from payments where amount>40;
+
+select name , age from member where age>=22 and age<=28;
+
+select name , plan_type from member where name like'A%' or name like 'm%' ;
+
+
+select payment_id, member_id, amount ,status  from payments where member_id =1 or member_id=3;
+
+
+select payment_id, member_id, payment_date ,status  from payments
+ where status = 'completed' and  payment_date < '2026-09-01' ;
+ 
+ select * from  payments;
+select plan_type, count(*) from member
+ group by plan_type;
+
+select gender , avg(age) from member group by gender
+order by gender ;
+
+select status , sum(amount) from payments group by status;
+
+
+select member_id , max(amount) from payments
+group by member_id;
