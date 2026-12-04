@@ -1,0 +1,231 @@
+create  database pardb;
+use pardb;
+-- 1. Pehli Table: Students
+create table students (
+    student_id int,
+    student_name varchar(50),
+    city varchar(50)
+);
+
+-- Pehli Table mein data dalein
+insert into students values 
+    (1, 'Rahul', 'Jaipur'),
+    (2, 'Priya', 'Delhi'),
+    (3, 'Amit', 'Mumbai'),
+    (4, 'Neha', 'Pune');
+
+
+-- 2. Doosri Table: Courses (student_id common column hai)
+create  table courses (
+    course_id int,
+    student_id int,
+    course_name varchar(50),
+    fees int
+);
+
+-- Doosri Table mein data dalein
+insert into courses values 
+    (101, 1, 'Snowflake Data Engineering', 15000.00),
+    (102, 2, 'Python for Data Science', 12000.00),
+    (103, 1, 'SQL Mastery', 5000.00),
+    (104, 5, 'AWS Cloud', 18000.00);
+
+select * from courses;
+
+select students.student_name
+ from students
+ inner join courses 
+ on students.student_id = courses.student_id;
+ select * from students;
+ -- Ek aisi INNER JOIN query likho jisme sirf Jaipur ke students ka student_name, course_name, aur fees dikhe.
+select
+	s.student_name,
+    c.course_name,
+    c.fees
+ from students as s
+ inner join courses as c
+ on s.student_id=c.student_id
+ where city ='jaipur';
+ 
+ -- 3. Har student ne total kitni fees bhari hai (jaise Rahul ke 2 courses hain toh uska total 20000 aana chahiye), ye nikalne ke liye SUM() aur GROUP BY ke saath query likho.
+ 
+ select s.student_name ,
+		sum(c.fees) 
+        from students as s
+ inner join courses as c
+ on s.student_id=c.student_id 
+ group by s.student_name;
+ 
+ 
+ CREATE TABLE Subjects (
+    subject_id INT PRIMARY KEY,
+    subject_name VARCHAR(50)
+);
+
+INSERT INTO Subjects VALUES
+(101, 'SQL'),
+(102, 'Python'),
+(103, 'Java'),
+(104, 'Snowflake'),
+(105, 'Power BI');
+
+CREATE TABLE Student (
+    student_id INT PRIMARY KEY,
+    name VARCHAR(50),
+    city VARCHAR(50),
+    age INT
+);
+
+INSERT INTO Student VALUES
+(1, 'Rahul', 'Jaipur', 21),
+(2, 'Amit', 'Delhi', 22),
+(3, 'Priya', 'Mumbai', 20),
+(4, 'Mohan', 'Jaipur', 23),
+(5, 'Neha', 'Pune', 21),
+(6, 'Karan', 'Delhi', 24);
+CREATE TABLE Marks (
+    marks_id INT PRIMARY KEY,
+    student_id INT,
+    subject_id INT,
+    marks INT,
+    FOREIGN KEY (student_id) REFERENCES Student(student_id),
+    FOREIGN KEY (subject_id) REFERENCES Subjects(subject_id)
+);
+
+INSERT INTO Marks VALUES
+(1, 1, 101, 85),
+(2, 1, 102, 90),
+(3, 1, 103, 75),
+(4, 2, 101, 95),
+(5, 2, 102, 80),
+(6, 3, 101, 78),
+(7, 3, 103, 88),
+(8, 4, 101, 65),
+(9, 4, 102, 70),
+(10, 5, 102, 92),
+(11, 5, 104, 85),
+(12, 6, 101, 55),
+(13, 6, 103, 60),
+(14, 6, 104, 75);
+
+
+select * from student;
+select * from marks;
+select * from subjects;
+-- Q4. Sirf Rahul aur Amit ke naam aur marks show karo.
+select s.name,
+		m.marks
+        from student as s
+	inner join marks as m 
+    on s.student_id =m.student_id 
+    where name ="rahul" or name="amit";
+
+
+-- Q3. Students aur Marks ko JOIN karke un students ka data show karo jinke marks 70 se 90 ke beech hain.
+select s.student_id ,
+s.name,
+m.marks
+from student as s
+inner join marks as m 
+on s.student_id = m.student_id
+where m.marks>70 and m.marks<90;
+
+-- 1 select s.name ,
+	   m.marks 
+		from student as s
+inner join marks as m 
+on m.student_id=s.student_id;
+
+-- 2 select s.name
+from student as s
+inner join marks as m 
+on s.student_id = m.student_id
+where m.marks>80;
+
+-- Q5.Delhi city ke students ke naam aur marks show karo.
+select s.name,
+m.marks
+from student as s
+inner join marks as m
+on s.student_id = m.student_id
+order by marks desc;
+
+-- 7. Sirf un records ko show karo jinke marks 75 ya usse zyada hain.
+select s.name,
+m.marks 
+from student as s
+inner join marks as m
+on s.student_id = m.student_id
+where marks=75 or marks<75;
+
+-- 8 Har student ka total marks calculate karo.
+select s.name ,sum(m.marks)
+from student as s
+inner join marks m
+on s.student_id = m.student_id
+group by name;
+
+
+-- Har student ka average marks calculate karo.
+select  s.name ,
+avg(m.marks)
+from student as s
+inner join marks m 
+on s.student_id = m.student_id
+group by name ;
+
+-- 8. Har student ke kitne marks records hain, count karo.
+select count(s.name)
+from student as s
+inner join marks as m 
+on s.student_id = m.student_id 
+group by name;
+
+-- Sirf un students ko show karo jinka average marks 80 se zyada hai.
+select s.name ,
+avg(m.marks)
+from student as s
+inner join marks as m  
+on s.student_id = m.student_id
+group by name 
+having avg(m.marks)>80;
+
+-- 11. Har student ka highest aur lowest marks show karo.
+select s.name , max(m.marks), min(m.marks)
+from student as s
+inner join marks as m
+on s.student_id = m.student_id
+ group by s.name; 
+
+-- 13. Har student ka name, total marks, average marks, highest marks
+ -- aur total subjects show karo. Sirf un students ko show karo jinka
+ -- total marks 200 se zyada hai.
+
+select s.name ,
+		sum(m.marks) as totel_marks,
+        avg(m.marks) as average_marks,
+        max(m.marks) as max_marks,
+        count(s.name) as totel_subject
+	from student as s
+    inner join marks as m
+    on s.student_id = m.student_id
+    group by s.name
+    having totel_marks>200;
+select * from student;
+select* from marks;
+-- 14. Second-highest marks score karne wale student ka naam aur marks find karo.
+select s.name , m.marks
+from student as s
+inner join marks m 
+on s.student_id = m.student_id
+order by marks desc 
+limit 1 offset 1;
+
+-- 15. Har student ko average marks ke basis par rank do (highest average = Rank 1).
+select s.name 
+	 ,avg(m.marks) as avg
+     from student as s
+     inner join marks as m 
+     on s.student_id = m.student_id
+     group by s.name
+     order by avg desc ;
